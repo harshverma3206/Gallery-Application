@@ -2,7 +2,14 @@ import { createSlice, createAsyncThunk, isAnyOf } from "@reduxjs/toolkit";
 import api from "../../api/client";
 import { logout } from "../auth/authSlice";
 
-export const fetchPosts = createAsyncThunk("posts/fetch", async () => (await api.get("/")).data.data);
+export const fetchPosts = createAsyncThunk("posts/fetch", async () => {
+  const res = await api.get("/");
+  if (!Array.isArray(res.data?.data)) {
+    console.log("Unexpected response:", res.data);
+    throw new Error("Server did not return a photo list");
+  }
+  return res.data.data;
+});
 export const addPost = createAsyncThunk("posts/add", async (form) => (await api.post("/create-post", form)).data.post);
 export const deletePost = createAsyncThunk("posts/delete", async (id) => {
   await api.delete(`/${id}`);
