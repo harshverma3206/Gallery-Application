@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-slate-100 text-slate-900; }
+  button { @apply cursor-pointer; }
+}
+
+.gallery-grid { @apply grid w-full max-w-6xl grid-cols-2 gap-4 p-4 pb-40 md:grid-cols-3 lg:grid-cols-4; }
+.gallery-item { @apply overflow-hidden rounded-xl bg-white shadow-sm; }
+.gallery-item img { @apply aspect-square w-full object-cover; }
+.gallery-item figcaption { @apply truncate p-3 text-sm; }
