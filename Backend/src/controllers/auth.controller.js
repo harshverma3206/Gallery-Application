@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user.model");
+const validate = require("../utils/validate");
 
 const cookieOptions = {
     httpOnly: true,
@@ -22,10 +23,12 @@ const sendToken = (res, user, status) => {
 exports.signup = async (req, res, next) => {
     try {
         const { email, password } = req.body;
-        if (typeof email !== "string" || typeof password !== "string" || password.length < 8)
-            return res.status(400).json({
-                message: "Email and 8+ character password required"
-            });
+
+        const error = validate(email, password);
+        if (error) return res.status(400).json({
+            message: error
+        });
+
         const user = await User.create({
             email, password: await bcrypt.hash(password, 10)
         });
@@ -33,6 +36,9 @@ exports.signup = async (req, res, next) => {
     } catch (err) {
         if (err.code === 11000) return res.status(409).json({
             message: "Email already registered"
+        });
+        if (err.name === "ValidationError") return res.status(400).json({
+            message: Object.values(err.errors)[0].message
         });
         next(err);
     }
