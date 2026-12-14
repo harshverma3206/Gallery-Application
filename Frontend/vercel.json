@@ -1,12 +1,8 @@
 {
   "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://gallery-application-4vlf.onrender.com/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api", "destination": "https://gallery-application-4vlf.onrender.com" },
+    { "source": "/api/", "destination": "https://gallery-application-4vlf.onrender.com" },
+    { "source": "/api/(.*)", "destination": "https://gallery-application-4vlf.onrender.com/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
